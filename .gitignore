@@ -1,0 +1,27 @@
+# Godot cache and local export secrets
+.godot/
+.import/
+export_credentials.cfg
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.pem
+*.key
+.env
+.env.*
+local.properties
+
+# Local builds and recordings
+/build/
+/deliver/
+*.apk
+*.aab
+*.idsig
+*.avi
+*.blend[0-9]*
+/production/proofs/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

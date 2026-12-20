@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AETHER · Genesis — Celestial Minimalism</title>
+<meta name="theme-color" content="#11131a">
+<meta name="description" content="AETHER · Genesis. Игра для Android и браузера. Послушайте шесть камней, разберите первый ход и сыграйте сами.">
+<meta property="og:image" content="https://nomadmisha.github.io/aether-genesis/case/media/cover.png">
+<meta property="og:title" content="AETHER · Genesis">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="style.css">
+<script src="case.js" defer></script>
+</head>
+<body>
+<header class="wrap">
+  <div class="brand"><img src="../foreground.png" width="50" height="50" alt=""> <span>Match-3 <i>/</i> Android + Web</span></div>
+  <nav><a href="https://github.com/NomadMisha/aether-genesis">GitHub</a><a href="?lang=en" id="lang" hreflang="en">English</a></nav>
+</header>
+<main>
+<h1><img src="media/cover.png" width="1920" height="730" alt="AETHER · Genesis"></h1>
+<div class="links wrap">
+  <a class="play" href="../"><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path fill="currentColor" d="M2 1L15 9 2 17Z"/></svg><span data-en="Play in browser">Играть в браузере</span></a>
+  <a class="download" href="https://github.com/NomadMisha/aether-genesis/releases/download/v0.2.0/AETHER-Genesis-0.2.0.apk"><span data-en="Download APK">Скачать APK</span><span class="size" data-en="77 MB">77 МБ</span></a>
+</div>
+<section class="wrap sound" id="stones">
+  <div class="lead">
+    <div><p class="kicker">Celestial Minimalism</p><h2 data-en="Six shapes. Six voices.">Шесть форм. Шесть голосов.</h2></div>
+    <p data-en="A ruby has a sharp attack. The crescent rings out twice as long. Tap the stones in any order to play their original sounds.">Рубин звучит резко и коротко. Полумесяц звенит вдвое дольше. Коснитесь камней в любом порядке, чтобы услышать их голоса.</p>
+  </div>
+  <div class="keys">
+    <button type="button" data-tone="0"><img width="512" height="512" src="media/Ignis.png" alt="">Ignis</button>
+    <button type="button" data-tone="1"><img width="512" height="512" src="media/Terra.png" alt="">Terra</button>
+    <button type="button" data-tone="2"><img width="512" height="512" src="media/Aqua.png" alt="">Aqua</button>
+    <button type="button" data-tone="3"><img width="512" height="512" src="media/Solaris.png" alt="">Solaris</button>
+    <button type="button" data-tone="4"><img width="512" height="512" src="media/Aether.png" alt="">Aether</button>
+    <button type="button" data-tone="5"><img width="512" height="512" src="media/Luna.png" alt="">Luna</button>
+  </div>
+  <div id="soundMessage" role="status"></div>
+  <p class="caption" data-en="Every stone is rendered in Blender Cycles at 512 × 512. The game uses a single texture atlas.">Каждый камень отрендерен в Blender Cycles в размере 512 × 512 пикселей. В игре все камни собраны в одном атласе текстур.</p>
+</section>
+<section class="wrap" id="move">
+  <div class="lead">
+    <div><p class="kicker" data-en="Level 001">Уровень 001</p><h2 data-en="One move, seven drops">Один ход, семь капель</h2></div>
+    <p data-en="In row three, slide the blue drop between two emeralds down one cell. The swap makes two matches. A cascade leaves a comet in the second row.">В третьем ряду сдвиньте синюю каплю между двумя изумрудами на клетку вниз. Обмен соберёт два ряда. После каскада во втором ряду останется комета.</p>
+  </div>
+  <figure>
+    <img id="frame" src="media/start.png" width="960" height="480" loading="lazy" alt="Android · Genesis 001">
+    <div class="steps">
+      <button type="button" data-step="0" aria-pressed="true" data-en="Start">До хода</button>
+      <button type="button" data-step="1" aria-pressed="false" data-en="Cascade">Каскад</button>
+      <button type="button" data-step="2" aria-pressed="false" data-en="Result">Итог</button>
+    </div>
+    <figcaption class="caption" role="status" id="explain">На поле 22 хода. Цель — 14 капель, 16 рубинов и 10 лун.</figcaption>
+  </figure>
+</section>
+<section class="wrap" id="film">
+  <div class="lead">
+    <div><p class="kicker">Godot 4.8 <i>/</i> 00:17</p><h2 data-en="The first level in motion">Первый уровень в движении</h2></div>
+    <p data-en="The notes rise with each cascade. Watch the counter on the left when the prism fires. An artifact spends a charge and leaves the move count unchanged.">С каждой волной каскада нота становится выше. Когда сработает призма, посмотрите на счётчик слева. Артефакт потратит заряд и сохранит ход.</p>
+  </div>
+  <video controls playsinline preload="none" width="1440" height="648" poster="media/board.png" aria-label="AETHER · Genesis 001"><source src="media/AETHER-Gameplay.mp4" type="video/mp4"></video>
+  <p class="caption" data-en="Recorded in the game engine. The interface is in Russian. Play in landscape on an iPad.">Запись из игрового движка. Интерфейс на русском языке. На iPad удобнее играть горизонтально.</p>
+</section>
+<section class="wrap last">
+  <div class="lead">
+    <div><p class="kicker">Genesis 0.2.0</p><h2 data-en="Inside the game">Как устроена игра</h2></div>
+    <p data-en="Each level starts from a fixed seed. A replay test completed the first 120 levels in 1,342 actions. The project includes the move sequences, Godot source, Blender scene and audio synthesizer.">Номер уровня задаёт начальную раскладку. Автотест прошёл первые 120 уровней за 1 342 действия. В проекте есть записи всех ходов, код Godot, сцена Blender и синтезатор звука.</p>
+  </div>
+  <div class="files"><a href="https://github.com/NomadMisha/aether-genesis/tree/main/game" data-en="Game code">Код игры</a><a href="https://github.com/NomadMisha/aether-genesis/blob/main/production/AETHER.blend" data-en="Blender scene">Сцена Blender</a><a href="https://github.com/NomadMisha/aether-genesis/blob/main/production/sound.py" data-en="Sound design">Синтез звука</a><a href="https://github.com/NomadMisha/aether-genesis/blob/main/qa/solutions.json" data-en="Replays">Записи ходов</a></div>
+</section>
+</main>
+<footer class="wrap"><a href="../" class="play" data-en="Play AETHER">Играть в AETHER</a><a href="https://github.com/NomadMisha/aether-genesis" data-en="Project on GitHub">Проект на GitHub</a></footer>
+</body></html>

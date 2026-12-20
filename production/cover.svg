@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1920 730" width="1920" height="730">
+ <defs>
+   <linearGradient id="gold" x2="0.9" y2="0.28">
+     <stop stop-color="#ae926d"/><stop offset="0.56" stop-color="#f6e2c6"/><stop offset="1" stop-color="#ba9b78"/>
+   </linearGradient>
+   <linearGradient id="pale" x1=".2" y1="0" x2=".95" y2="1">
+     <stop stop-color="#fffaf5"/><stop offset="1" stop-color="#deddda"/>
+   </linearGradient>
+   <g id="star"><path fill="url(#gold)" d="M0-15 Q1-1 12 0 Q1 1 0 15 Q-1 1-12 0 Q-1-1 0-15"/></g>
+ </defs>
+ <image xlink:href="../game/art/dome.jpg" x="0" y="-142" width="1920" height="1020"/>
+ <g fill="none" stroke="url(#pale)" stroke-width="7.5" transform="translate(134 276)">
+   <path d="M0 114 40 1H46L86 114M16 74H70 M214 3H144V111H214 M144 56H206 M264 3H354 M309 3V115 M415 0V115 M497 0V115 M415 56H497 M636 3H566V111H636 M566 56H628 M699 115V3H738C785 3 785 66 738 66H699 M738 66 773 114"/>
+ </g>
+ <g fill="none" stroke="#e1c49c" stroke-width="3" transform="translate(373 459)">
+   <path d="M27 8C23 -2 1 -2 1 17C1 36 28 37 28 19V17H16 M74 2H54V32H74 M54 16H72 M100 33V2H102L122 32H123V1 M171 2H151V32H171 M151 16H169 M217 9C217 0 197 -3 197 9C197 20 217 13 217 24C217 36 196 34 196 24 M245 1V33 M293 9C293 0 273 -3 273 9C273 20 293 13 293 24C293 36 272 34 272 24"/>
+ </g>
+ <image xlink:href="../game/art/foreground.png" x="439" y="75" width="162" height="162"/>
+ <g transform="translate(1370 355) rotate(-23)">
+   <g fill="none" stroke="url(#gold)">
+     <ellipse rx="477" ry="192" opacity=".55" stroke-width="1.6"/>
+     <ellipse rx="350" ry="280" opacity=".25" stroke-width="1.25" transform="rotate(65)"/>
+     <circle r="228" opacity=".2" stroke-width="1.5"/>
+   </g>
+   <g fill="#e1c49c">
+     <circle cx="238.5" cy="166.28" r="4.25"/><circle cx="-179" cy="-141.2" r="4"/><circle cx="0" cy="228" r="3.2"/>
+   </g>
+   <use xlink:href="#star" transform="translate(-413 -96) rotate(23)"/>
+   <use xlink:href="#star" transform="translate(233 -168) rotate(23) scale(.8)"/>
+ </g>
+ <image xlink:href="finished/Luna.png" x="1173" y="156" width="408" height="408"/>
+ <image xlink:href="finished/Solaris.png" x="1446" y="228" width="132" height="132"/>
+ <image xlink:href="finished/Aqua.png" x="1008" y="98" width="187" height="187"/>
+ <image xlink:href="finished/Aether.png" x="1738" y="78" width="139" height="139"/>
+ <image xlink:href="finished/Terra.png" x="885" y="473" width="137" height="137"/>
+ <image xlink:href="finished/Ignis.png" x="1550" y="503" width="194" height="194"/>
+</svg>

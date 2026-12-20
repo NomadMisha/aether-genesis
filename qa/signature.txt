@@ -1,0 +1,15 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+ZIP alignment verified
+package: name='org.aether.genesis' versionCode='2' versionName='0.2.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+sdkVersion:'24'
+targetSdkVersion:'36'
+uses-permission: name='android.permission.VIBRATE'
+native-code: 'arm64-v8a' 'armeabi-v7a' 'x86'
+fb89b5423707bcf0dc79ba3858ab98e99894401a72d9ba51b05b2162d1763930  AETHER-Genesis-0.2.0.apk

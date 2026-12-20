@@ -1,0 +1,64 @@
+@font-face{font-family:Manrope;src:url(../Manrope_400Regular.ttf) format("truetype");font-display:swap}
+:root{color-scheme:dark;--base:#11131a;--fg:#f0ede7;--secondary:#b8bfcc;--gold:#e4c9a7;--line:#ffffff24}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);background:var(--base);font:1.04rem/1.58 Manrope,system-ui,sans-serif}
+.wrap{width:min(88%,1120px);margin-inline:auto}
+a,button{color:inherit;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{border:0;background:none;font:inherit;cursor:pointer}
+a:hover,button:hover{color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
+header,footer,.brand,nav,.links,.play,.download,.files,.steps{display:flex;align-items:center}
+header,footer{justify-content:space-between}
+header{height:5.25rem;font-size:.95rem}
+.brand,.kicker{font-size:.875rem;letter-spacing:.145em;text-transform:uppercase}
+.brand img{margin:0 .6rem 0 -.5rem}
+i{font-style:normal;color:var(--gold);margin-inline:.36em}
+nav{gap:1.7rem}
+nav a,.download,.files a,footer a{padding:.75rem 0}
+#lang,.size{color:var(--secondary)}
+h1,p,figure{margin:0}
+h1{max-width:1390px;margin:auto}
+h1 img,video,figure img{display:block;width:100%;height:auto}
+.links{justify-content:center;gap:2.8rem;flex-wrap:wrap;margin-block:2.2rem 0}
+.play{justify-content:center;gap:.72rem;background:var(--gold);color:#17181e;min-height:3.35rem;padding:.85rem 1.65rem;line-height:1.25;border-radius:.72rem;transition:background .22s}
+.play:hover{color:var(--base);background:#f8e0c3}
+.download{gap:.65rem}
+.size{font-size:.91rem}
+section.wrap{padding-block:clamp(3.2rem,7.3vw,6.1rem);border-bottom:1px solid var(--line)}
+.lead{display:grid;grid-template-columns:1fr .95fr;gap:5%;align-items:start;margin-bottom:clamp(2rem,3.8vw,3rem)}
+.kicker{color:var(--gold);margin-bottom:1rem}
+h2{font-size:clamp(2rem,3.25vw,2.7rem);line-height:1.16;font-weight:400;letter-spacing:-.035em;margin:0;text-wrap:balance}
+.lead>p{color:#c8ced9;max-width:33em;text-wrap:pretty;font-size:clamp(1rem,1.45vw,1.125rem)}
+.keys{display:grid;grid-template-columns:repeat(6,1fr);gap:1.5vw}
+.keys button{padding:0 2%;letter-spacing:.07em;margin-bottom:.3rem}
+.keys img{display:block;width:100%;height:auto;margin:0 auto 1.15rem;transition:transform .28s}
+.keys button:hover img{transform:translateY(-5%)}
+.keys button.audible{color:var(--gold)}
+.keys button.audible img{animation:note .62s cubic-bezier(.16,.71,.3,1)}
+@keyframes note{0%{transform:scale(.88)}40%{transform:scale(1.09)}100%{transform:scale(1)}}
+.caption,#soundMessage{font-size:.96rem;text-align:center;line-height:1.6;color:var(--secondary);margin-top:1.45rem;text-wrap:pretty}
+#soundMessage:empty{display:none}
+figure{max-width:960px;margin:auto}
+.steps{gap:clamp(1.4rem,4vw,3rem);justify-content:center;margin-top:1.2rem}
+.steps button{border-bottom:2px solid transparent;color:var(--secondary);min-height:3rem;padding:0 .22rem}
+.steps button[aria-pressed=true]{color:var(--gold);border-color:currentColor}
+figure .caption{margin-top:1rem}
+.files{gap:1.8rem;flex-wrap:wrap;color:var(--gold)}
+.files a,footer a:not(.play){text-decoration:underline;text-underline-offset:.36em;text-decoration-color:#dfc39e70;text-decoration-thickness:1px}
+.files a:hover{color:white}
+footer{padding-block:3rem 4rem}
+@media(min-width:1390px){h1 img{mask-image:linear-gradient(to right,transparent,#000 6%,#000 97%,transparent)}}
+@media(max-width:780px){
+ header{height:4.25rem}.brand{font-size:.82rem;letter-spacing:.07em}.brand img{width:39px;height:39px;margin-right:.32rem}
+ .lead{display:block}.lead>p{margin-top:1.2rem}.kicker{margin-bottom:.65rem}
+ .keys{grid-template-columns:repeat(3,1fr);gap:1.9rem 4vw}.keys img{max-width:9rem;margin-bottom:.65rem}
+ .files{gap:.5rem 1.7rem}.links{gap:.7rem 2rem}nav{gap:1rem}
+}
+@media(max-width:520px){
+ .wrap{width:90%}.brand span{font-size:0}.brand:after{content:"GENESIS";font-size:.82rem;letter-spacing:.17em}
+ .links,footer{flex-direction:column;gap:.5rem}.links{margin-top:1.5rem}.links a{width:100%;justify-content:center}
+ .keys button,.steps button{font-size:.95rem}.files{display:grid;grid-template-columns:1fr 1fr}
+ .steps{gap:1.5rem}.caption{font-size:.9rem}footer{padding-block:2rem}
+ .play{min-height:3.2rem}h2{font-size:1.95rem}section.sound{padding-top:2rem}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

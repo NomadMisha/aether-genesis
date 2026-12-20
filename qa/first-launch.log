@@ -1,0 +1,11 @@
+Performing Streamed Install
+Success
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=org.aether.genesis/com.godot.game.GodotAppLauncher }
+Status: ok
+Activity: org.aether.genesis/com.godot.game.GodotAppLauncher
+ThisTime: 11611
+TotalTime: 11611
+WaitTime: 12282
+Complete
+  mCurrentFocus=Window{2702d9a u0 org.aether.genesis/com.godot.game.GodotAppLauncher}
+  mFocusedApp=AppWindowToken{d1bffa9 token=Token{b54a730 ActivityRecord{c06ac73 u0 org.aether.genesis/com.godot.game.GodotAppLauncher t6}}}

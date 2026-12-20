@@ -1,0 +1,29 @@
+--------- beginning of main
+--------- beginning of system
+12-19 17:43:40.778  3183  3204 I godot   : Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+12-19 17:43:41.983  3183  3204 I godot   : 1:
+12-19 17:43:41.985  3183  3204 E godot   : ERROR: SceneShaderGLES3: Program linking failed:
+12-19 17:43:41.985  3183  3204 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-19 17:43:41.985  3183  3204 E godot   :
+12-19 17:43:41.985  3183  3204 E godot   :    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:275)
+12-19 17:43:41.985  3183  3204 E godot   : ERROR: Method/function failed.
+12-19 17:43:41.986  3183  3204 E godot   :    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:477)
+12-19 17:43:42.035  3183  3204 I godot   : 1:
+12-19 17:43:42.035  3183  3204 E godot   : ERROR: SceneShaderGLES3: Program linking failed:
+12-19 17:43:42.035  3183  3204 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-19 17:43:42.035  3183  3204 E godot   :
+12-19 17:43:42.035  3183  3204 E godot   :    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:275)
+12-19 17:43:42.035  3183  3204 E godot   : ERROR: Method/function failed.
+12-19 17:43:42.035  3183  3204 E godot   :    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:477)
+12-19 17:43:42.117  3183  3204 E godot   : ERROR: Parameter "mem" is null.
+12-19 17:43:42.117  3183  3204 E godot   :    at: alloc_static (core/os/memory.cpp:96)
+12-19 17:43:42.117  3183  3204 E godot   : ERROR: Parameter "mem_new" is null.
+12-19 17:43:42.117  3183  3204 E godot   :    at: _alloc_exact (./core/templates/cowdata.h:480)
+12-19 17:43:42.118  3183  3204 E godot   : ERROR: Parameter "mem" is null.
+12-19 17:43:42.118  3183  3204 E godot   :    at: alloc_static (core/os/memory.cpp:96)
+12-19 17:43:42.118  3183  3204 E godot   : ERROR: Parameter "mem_new" is null.
+12-19 17:43:42.118  3183  3204 E godot   :    at: _alloc_exact (./core/templates/cowdata.h:480)
+12-19 17:43:42.119  3183  3204 E godot   : WARNING: shader failed to compile, unable to bind shader.
+12-19 17:43:42.119  3183  3204 E godot   :    at: _version_bind_shader (./drivers/gles3/shader_gles3.h:217)
+12-19 17:43:42.152  3183  3204 I godot   : OpenGL API OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1) - Compatibility - Using Device: Google (Google Inc.) - Android Emulator OpenGL ES Translator (Google SwiftShader)
+12-19 17:43:42.359  3183  3204 I godot   :

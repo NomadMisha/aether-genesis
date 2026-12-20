@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#11131b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>AETHER · Genesis</title>
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<style>
+@font-face{font-family:Manrope;src:url('Manrope_400Regular.ttf') format('truetype');font-display:swap}
+:root{color-scheme:dark;--milk:#efeee9;--gold:#dcc29e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+html,body{height:100%;margin:0;overscroll-behavior:none;touch-action:none;overflow:hidden;background:#11131b;color:var(--milk);font:16px Manrope,system-ui,sans-serif}
+html{background:#11131b}body{position:fixed;inset:0}
+canvas{display:block;width:100%;height:100%;outline:0;touch-action:none}
+#curtain{position:fixed;inset:0;display:grid;place-items:center;z-index:5;background:#141720 url(dome.jpg) center/cover;transition:opacity .28s}
+#curtain.out{opacity:0;pointer-events:none}
+#seal{display:flex;align-items:center;flex-direction:column;text-align:center;padding:1rem}
+#seal img{width:clamp(6.5rem,16vmin,11rem);height:auto;margin-bottom:-.15rem}
+h1{font-size:clamp(1.7rem,5.5vmin,3rem);font-weight:400;line-height:1;letter-spacing:.32em;padding-left:.32em;margin:.2rem 0 1rem}
+small{font-size:.875rem;letter-spacing:.32em;color:var(--gold);padding-left:.32em}
+.track{margin:2.6rem auto 0;height:2px;width:min(17rem,63vw);background:#ffffff21;border-radius:4px;overflow:hidden}
+#progress{width:0;height:100%;background:#dfc7a6;transition:width .18s}
+#note{margin-top:1.2rem;line-height:1.5;color:#c7cbd4;font-size:1rem;max-width:28rem}
+button{color:#151920;background:var(--gold);border:0;font:inherit;font-weight:500;cursor:pointer;border-radius:1rem;padding:.9rem 1.8rem}
+#retry{margin-top:1.2rem}
+[hidden]{display:none!important}
+#portrait{position:fixed;bottom:max(7vh,env(safe-area-inset-bottom));inset-inline:0;color:#ced0d7;font-size:1rem;text-align:center;pointer-events:none;padding:0 12px}
+@media(min-aspect-ratio:1/1){#portrait{display:none}}
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0" aria-label="AETHER. Соедини три одинаковых камня в ряд."></canvas>
+<div id="portrait">Для крупного поля поверни экран горизонтально</div>
+<section id="curtain"><div id="seal">
+<img src="foreground.png" alt=""><h1>AETHER</h1><small>GENESIS</small>
+<div class="track" role="progressbar" aria-label="Загрузка игры"><div id="progress"></div></div>
+<div id="note" role="status">Загрузка игры</div>
+<button id="retry" hidden>Повторить</button>
+</div></section>
+<script src="engine.js"></script>
+<script src="start.js"></script>
+</body></html>
