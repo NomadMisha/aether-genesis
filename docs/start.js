@@ -27,9 +27,9 @@ window.aetherFetch=async function(file){
 async function run(){
  if(!window.Engine||Engine.getMissingFeatures({threads:false}).length||typeof WebAssembly==='undefined'||typeof DecompressionStream==='undefined')throw Error('WebGL 2 or WebAssembly not available');
  const engine=new Engine({
-  executable:'engine',args:[],canvas,canvasResizePolicy:2,focusCanvas:true,
+  executable:'engine',args:new URLSearchParams(location.search).get('flight')==='1'?['--','--flight']:[],canvas,canvasResizePolicy:2,focusCanvas:true,
   ensureCrossOriginIsolationHeaders:false,experimentalVK:false,gdextensionLibs:[],
-  fileSizes:{'engine.wasm':32012415,'engine.pck':2994624},
+  fileSizes:{'engine.wasm':32012415,'engine.pck':3190760},
   onProgress:(done,total)=>{if(total>0){progress(.93*done/total);if(done>=total)note.textContent='Запуск игры'}},
   onExit:()=>{if(!started)window.aetherFailure(Error('Engine stopped'))}
  });

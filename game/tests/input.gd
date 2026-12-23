@@ -82,6 +82,20 @@ func go():
     test(scene.modal=="win","victory")
     scene.press("next")
     test(scene.modal=="" and b.stage==2,"progress")
+    var before_training=FileAccess.get_file_as_bytes(scene.SAVE)
+    scene.practice=true
+    scene.begin(1)
+    test(scene.tutorial_step==0,"training starts on the square")
+    drag(scene.point(36),scene.point(50))
+    pump()
+    test(scene.tutorial_step==1 and scene.state.tiles[64]==50,"swipe folds ruby plane")
+    tap(scene.point(64))
+    tap(scene.point(50))
+    pump()
+    test(scene.tutorial_step==2 and b.turns==20 and b.goals[0]==9 and scene.state==b.snapshot(),"taps launch, hit and settle")
+    test(FileAccess.get_file_as_bytes(scene.SAVE)==before_training,"training never overwrites disk save")
+    scene.practice=false
+    test(scene.restore() and b.stage==2,"return to existing progress")
     print("Touch/flow ",count," assertions, ",failed," failures")
     scene.score.silence()
     await create_timer(.48).timeout

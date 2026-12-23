@@ -2,16 +2,20 @@
 
 <h1 align="center">AETHER · Genesis</h1>
 <p align="center">
-  <strong><a href="https://nomadmisha.github.io/aether-genesis/">Play in browser</a></strong>　 · 　<a href="https://nomadmisha.github.io/aether-genesis/case/?lang=en">Interactive case study</a>　 · 　<a href="https://github.com/NomadMisha/aether-genesis/releases/download/v0.2.0/AETHER-Genesis-0.2.0.apk">Android APK</a>　 · 　<a href="README.md">Русский</a>
+  <strong><a href="https://nomadmisha.github.io/aether-genesis/">Play in browser</a></strong>　 · 　<a href="https://nomadmisha.github.io/aether-genesis/case/?lang=en">Interactive case study</a>　 · 　<a href="https://github.com/NomadMisha/aether-genesis/releases/download/v0.3.0/AETHER-Genesis-0.3.0.apk">Android APK</a>　 · 　<a href="README.md">Русский</a>
 </p>
 
 A landscape match-three game for Android and the web. Each of the six pieces has a distinct silhouette and tone. The pitch rises with each wave of a cascade.
 
 [![First level — watch the in-engine recording](docs/case/media/board.png)](https://nomadmisha.github.io/aether-genesis/case/?lang=en#film)
 
+**[Try the plane](https://nomadmisha.github.io/aether-genesis/?flight=1)** · [Watch eight seconds of gameplay](https://nomadmisha.github.io/aether-genesis/case/?lang=en#flight)
+
+Swipe the highlighted ruby down, then swipe the plane up. A 2×2 square of matching stones folds into a plane of the same colour. Takeoff hits its four immediate neighbours, then the plane strikes one surviving stone of that colour. Practice leaves your saved game intact. The AETHER Flight test APK installs alongside 0.2.0 with separate progress.
+
 **Try the first move.** In row three, slide the blue drop between two emeralds down one cell. This single swap collects seven drops and creates a comet. Swipe or tap consecutive neighbours to swap.
 
-On iPad, open the [game](https://nomadmisha.github.io/aether-genesis/) in Safari in landscape. The [0.2.0 Android build](https://github.com/NomadMisha/aether-genesis/releases/tag/v0.2.0) requires Android 7.0 or later. Each platform saves its own progress locally. The in-game interface is in Russian.
+On iPad, open the [game](https://nomadmisha.github.io/aether-genesis/) in Safari in landscape. The [0.3.0 Android build](https://github.com/NomadMisha/aether-genesis/releases/tag/v0.3.0) requires Android 7.0 or later. Each platform saves its own progress locally. The in-game interface is in Russian.
 
 ## Designing a board with 112 pieces
 
@@ -48,6 +52,6 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 
 Open `http://127.0.0.1:8000/` for the game or `http://127.0.0.1:8000/case/?lang=en` for the case study. To rebuild with Godot 4.8 stable and its export templates, run `python3 production/web.py`. Run `bash production/check.sh` to verify input and replays.
 
-The automated suite completed the first 120 generated levels in 1,342 actions. The APK was tested on an Android 9 x86 emulator. Physical-device testing and human difficulty tuning are pending.
+The automated suite completed the first 120 generated levels in 1,158 actions. The APK signature was verified. The compiled game extracted from the APK passed the Godot tests on desktop. Android runtime testing for 0.3.0 and human difficulty tuning are pending.
 
 [Build notes in Russian](DEVELOPMENT.md) · [Engine and third-party notices](game/NOTICE.txt) · [Manrope](game/fonts/OFL.txt)

@@ -12,5 +12,5 @@ Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
 100 replayed, 100 solved
 110 replayed, 110 solved
 120 replayed, 120 solved
-Replayed 120 of 120. Explicit casts 3. Actions 1342
-Assertions 13715. Failures 0
+Replayed 120 of 120. Explicit casts 0. Actions 1158
+Assertions 12678. Failures 0

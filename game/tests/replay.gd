@@ -87,8 +87,8 @@ func regression():
             var before=b.save_state()
             check(b.play(i,i+1)==0 and b.save_state()==before,"invalid swap")
             break
-    for x in [10,20,30,40]:
-        for y in [0,10,20,30,40]:
+    for x in [10,20,30,40,50]:
+        for y in [0,10,20,30,40,50]:
             b.generate(1)
             b.board[48]=x+1
             b.board[49]=y+2

@@ -2,6 +2,7 @@ extends Node2D
 const Board=preload("res://scripts/board.gd")
 const Score=preload("res://scripts/score.gd")
 const CUTS=preload("res://art/cuts.png")
+const PLANES=preload("res://art/planes.png")
 const TOOLS=preload("res://art/tools.png")
 const MARK=preload("res://art/foreground.png")
 const SKY=preload("res://art/dome.jpg")
@@ -57,6 +58,8 @@ var config_loaded=false
 var ui_rng=RandomNumberGenerator.new()
 var l10n_level=""
 var best_stage=1
+var practice=false
+var tutorial_step=0
 
 func _ready():
     if OS.has_feature("android") or OS.has_feature("web"):
@@ -69,17 +72,24 @@ func _ready():
     get_tree().set_quit_on_go_back(false)
     add_child(score)
     layout()
-    if not restore():
+    practice=OS.get_cmdline_user_args().has("--flight")
+    if practice or not restore():
         begin(1)
     else:
         state=model.snapshot()
         layout()
         check_end(false)
+        # A board saved by 0.2 may already contain complete squares.
+        if modal=="" and not model.matches().is_empty():
+            model.events.clear()
+            model.resolve(model.matches(),[],[],[],[])
+            commit()
     score.update_mix()
     config_loaded=true
 
 func begin(index):
     model.generate(index)
+    tutorial_step=0 if practice and index==1 else 2
     best_stage=maxi(best_stage,index)
     reset_visuals()
     state=model.snapshot()
@@ -105,6 +115,7 @@ func reset_visuals():
     queue_redraw()
 
 func store_game():
+    if practice:return
     var save=FileAccess.open(SAVE+".tmp",FileAccess.WRITE)
     if save:
         save.store_var([2,model.save_state(),score.enabled,score.ambience,score.haptic,quick,best_stage])
@@ -339,6 +350,8 @@ func swap(a,b):
         advance()
 
 func commit():
+    if practice:
+        tutorial_step=1 if tutorial_step==0 and model.board[64]==Board.PLANE and model.stage==1 else 2
     store_game()
     timeline=model.events.duplicate()
     advance()
@@ -362,7 +375,16 @@ func advance():
         "break":
             length=.225 if event.lines.size() else .172
             score.wave(event,state)
+            for value in event.create.values():
+                if value>=Board.PLANE:
+                    score.sound("fold",1.0,-2.5)
+                    break
             effects()
+        "flight":
+            var span=0.0
+            for jet in event.jets:span=maxf(span,Vector2(model.pos(jet[0])).distance_to(Vector2(model.pos(jet[1]))))
+            length=.43+minf(12.,span)*.022
+            score.sound("glide",.61/length/(.65 if quick else 1.),-1)
         "fall":
             var maxdist=0.0
             for i in event.paths:maxdist=maxf(maxdist,model.pos(i).y-event.paths[i][0])
@@ -420,15 +442,21 @@ func _process(dt):
         anim+=dt
         if anim>=length:
             if event.kind=="fall" and event.paths.size():score.sound("settle",1+.03*timeline.size(),-4)
+            if event.kind=="flight":
+                score.sound("strike",1.0,-1.)
+                score.pulse(18)
             state=event.state
             advance()
         redraw=true
-    if idle>6 and event.is_empty() and picked<0 and selection<0 and modal=="" and pointer<0:
+    if practice and tutorial_step<2 and event.is_empty() and picked<0 and selection<0 and pointer<0:
+        hint=Vector2i(36,50) if tutorial_step==0 else Vector2i(64,50)
+        redraw=true
+    elif idle>6 and event.is_empty() and picked<0 and selection<0 and modal=="" and pointer<0:
         if hint.x<0:
             var possible=model.moves()
             var high=-1
             for m in possible:
-                var priority=0
+                var priority=4 if model.square_move(m.x,m.y) else 0
                 for i in [m.x,m.y]:
                     if model.board[i]>=10:priority+=3
                     if model.goals.get(model.color_at(i),0)>0:priority+=1
@@ -529,6 +557,11 @@ func tile(v,p,s,alpha=1.0,hp=0,proportion=Vector2.ONE):
         return
     var c=v%10
     var z=v/10
+    if v>=Board.PLANE:
+        ring(p,s*.46,tint(PALETTE[c],alpha*.54),2.35)
+        draw_texture_rect_region(PLANES,box(p,proportion*s*.95),Rect2(c*256,0,256,256),tint(Color.WHITE,alpha))
+        if hp>0:crystal(p,s)
+        return
     var size=s*[.95,.953,.965,.972,.965,.946,.985][c]
     var cut=Rect2((c%4)*192,(c/4)*192,192,192)
     if z>0:
@@ -559,6 +592,11 @@ func hud():
         label(message,Vector2(center.x,top),29,FG)
     elif picked>=0:
         label(TOOLTITLES[picked]+"   /   "+TOOLINFO[picked],Vector2(center.x,top),29,GOLD)
+    elif practice:
+        var tip="Тренировка   /   прогресс не сохраняется"
+        if event.is_empty() and tutorial_step==0:tip="Сдвинь выделенный рубин вниз"
+        elif event.is_empty() and tutorial_step==1:tip="Сдвинь самолётик вверх"
+        label(tip,Vector2(center.x,top),32,GOLD)
     else:
         var mid=Vector2(center.x,top)
         label("GENESIS",mid+Vector2(-62,0),25,MUTED,5)
@@ -621,7 +659,9 @@ func draw_field():
     var kind=event.get("kind","")
     var snap=event.state if kind=="fall" or kind=="cast" or (kind=="mix" and t>.5) else state
     var lift=0.0
-    if idle>=6 and hint.x>=0 and event.is_empty():
+    if practice and tutorial_step<2 and hint.x>=0 and event.is_empty():
+        lift=.66+.32*sin(idle*5.)
+    elif idle>=6 and hint.x>=0 and event.is_empty():
         var k=fmod(idle-6,4)
         if k<1.6:lift=pow(sin(k*PI/1.6),2)
     var hover_points=[]
@@ -640,7 +680,9 @@ func draw_field():
         var rect=square(p,cell-2.6)
         panel(rect,bg,cell*.113)
         if selected:panel(rect,Color.TRANSPARENT,cell*.113,GOLD,3)
-        if lift>.03 and (hint.x==i or hint.y==i):
+        if practice and tutorial_step<2 and lift>.03 and hint.x==i:
+            panel(rect,Color.TRANSPARENT,cell*.113,tint(GOLD,lift),4)
+        elif lift>.03 and (hint.x==i or hint.y==i):
             draw_arc(p,cell*.443,0,TAU,52,tint(GOLD,lift*.86),2,true)
         var v=snap.tiles[i]
         var z=.939
@@ -656,6 +698,9 @@ func draw_field():
             var dest=point(event.b if i==event.a else event.a)
             p=p.lerp(dest,f)+(dest-p).orthogonal()*(sin(t*PI)*.105)
             z*=1+(.085 if i==event.a else -.076)*sin(t*PI)
+        elif kind=="break" and event.hit.has(i) and v>=Board.PLANE:
+            z*=1+.17*sin(t*PI)
+            alpha=1.-smoothstep(.75,1.,t)*.18
         elif kind=="break" and event.hit.has(i):
             z*=maxf(0,1+.12*sin(2*t*PI)-pow(t,2))
             alpha=1-smoothstep(.35,.99,t)
@@ -704,7 +749,9 @@ func draw_field():
         for beam in event.lines:
             var source=point(beam[0])
             var k=beam[1]
-            if k==3 or k==8 or k==9:
+            if k==Board.LAUNCH:
+                ring(source,cell*(.27+1.1*t),tint(PALETTE[state.tiles[beam[0]]%10],.82*(1.-t)),4)
+            elif k==3 or k==8 or k==9:
                 ring(source,cell*(2.45 if k==3 else 4.2)*t,tint(GOLD,1-t),6)
             elif k==4:
                 for i in event.hit:seg(source,point(i),tint(GOLD,.53*(1-t)),2.)
@@ -719,6 +766,44 @@ func draw_field():
                         var to=source+u*extent*minf(1,3.6*t)
                         seg(source,to,tint(GOLD,.28*(1-t)),cell*.16)
                         seg(source,to,tint(FG,.95*(1-t)),3.6)
+
+# Curved flight, projected bank and a short tapered wake. Position is rebuilt
+# from board coordinates so a resize during a flight keeps the landing exact.
+func draw_planes():
+    var t=clampf(anim/length,0.,1.)
+    var u=t*t*(1.55-.55*t)
+    for jet in event.jets:
+        var a=point(jet[0])
+        var b=point(jet[1])
+        var delta=b-a
+        var control=(a+b)*.5
+        var normal=delta.normalized().orthogonal()
+        if normal.y>0:normal=-normal
+        if absf(normal.y)<.22 and normal.x*(center.x-control.x)<0:normal=-normal
+        control+=normal*cell*clampf(delta.length()/cell*.42,1.35,3.8)
+        control=control.clamp(field.position+Vector2.ONE*cell*.32,field.end-Vector2.ONE*cell*.32)
+        var p=a.bezier_interpolate(a.lerp(control,.72),b.lerp(control,.72),b,u)
+        var tangent=a.bezier_derivative(a.lerp(control,.72),b.lerp(control,.72),b,u)
+        var turn=lerp_angle(0,tangent.angle()+PI*.25,smoothstep(0,.27,t))
+        var altitude=sin(PI*t)
+        var z=cell*(.91+.48*altitude-.28*smoothstep(.86,1,t))
+        var ink=PALETTE[jet[2]]
+        var focus=smoothstep(.24,.91,t)
+        ring(b,cell*(.64-.19*focus),tint(ink,focus*.9),3.)
+        var tail=p
+        for k in range(1,15):
+            var q=k/14.
+            var sample_at=maxf(0.,u-q*minf(.44,cell*2.7/delta.length()))
+            var after=a.bezier_interpolate(a.lerp(control,.72),b.lerp(control,.72),b,sample_at)
+            if tail.distance_squared_to(after)>.04:
+                seg(tail,after,tint(ink,(1.-q)*.54),cell*.092*(1.-q)+.7)
+                seg(tail,after,tint(FG,(1.-q)*.86),cell*.028*(1.-q)+.6)
+            tail=after
+        draw_texture_rect(SHADOW,square(p+Vector2(.16,.42)*cell*altitude,z*1.27),false,tint(Color.WHITE,.8))
+        draw_set_transform(p,turn,Vector2.ONE)
+        draw_texture_rect_region(PLANES,box(Vector2.ZERO,Vector2(z,z*(1.-.19*sin(t*TAU)))),Rect2(256*jet[2],0,256,256))
+        draw_set_transform(Vector2.ZERO)
+        star(p+Vector2.from_angle(turn-PI*.25)*z*.53,z*.108*altitude,FG)
 
 func draw_particles():
     for entry in particles:
@@ -789,20 +874,22 @@ func popup():
         button("reset","Начать заново",Vector2(x+196,y+461),368)
         button("resume","Продолжить",Vector2(x,y+564),761,88,true)
         actions.credits=box(Vector2(x,y+651),Vector2(415,74))
-        label("AETHER    0.2   /   Об игре",Vector2(x,y+651),23,MUTED,1)
+        label("AETHER    0.3   /   Об игре",Vector2(x,y+651),23,MUTED,1)
     elif modal=="help":
-        label("Как играть",Vector2(x,y+82),51)
-        for k in 4:
-            var p=Vector2(x-445,y+198+101*k)
-            var content=["Проведи по камню или коснись двух соседей.","Собери три в ряд. Слева видно, сколько ещё нужно собрать.","Четыре в ряд создают комету, пять — философский камень.","Пересечение даёт сверхновую. Соединяй усилители в пары."][k]
+        label("Как играть",Vector2(x,y+69),47)
+        for k in 5:
+            var p=Vector2(x-445,y+157+86*k)
+            var content=["Проведи по камню или коснись двух соседей.","Собери три в ряд. Слева видно, сколько ещё нужно собрать.","Четыре в ряд создают комету, пять — философский камень.","Пересечение даёт сверхновую. Соединяй усилители в пары.","Квадрат 2×2 даёт самолётик. Сдвинь его для взлёта."][k]
             if k==0:
                 seg(p-Vector2(28,0),p+Vector2(28,0),GOLD,3)
                 for s in [-1,1]:seg(p+Vector2(28,0),p+Vector2(12,14*s),GOLD,3)
             elif k==1:
                 for m in [-1,0,1]:tile(0,p+Vector2(28*m,0),32)
             elif k==2:tile(44,p,74)
-            else:tile(33,p,74)
-            label(content,p+Vector2(76,0),28,FG,0,-1)
+            elif k==3:tile(33,p,74)
+            else:tile(50,p,74)
+            label(content,p+Vector2(76,-17 if k==4 else 0),28,FG,0,-1)
+            if k==4:label("Он взорвёт соседей и полетит к камню своего цвета.",p+Vector2(76,19),25,MUTED,0,-1)
         button("cancel","Назад" if before_help=="pause" else "К игре",Vector2(x-259,y+608),437)
         button("rules","Артефакты и преграды",Vector2(x+214,y+608),460,82,true)
     elif modal=="rules":
@@ -822,7 +909,7 @@ func popup():
     elif modal=="credits":
         draw_texture_rect(MARK,square(Vector2(x,y+125),176),false)
         label("AETHER",Vector2(x,y+242),61,FG,12)
-        label("GENESIS   /   0.2.0",Vector2(x,y+328),26,GOLD,4)
+        label("GENESIS   /   0.3.0",Vector2(x,y+328),26,GOLD,4)
         label("The Art of Transformation",Vector2(x,y+405),33)
         label("Godot Engine  •  Blender Cycles  •  Manrope",Vector2(x,y+468),26,MUTED)
         button("cancel","Назад",Vector2(x,y+600),450,85,true)
@@ -856,4 +943,5 @@ func _draw():
     hud()
     draw_field()
     draw_particles()
+    if event.get("kind","")=="flight":draw_planes()
     if modal!="":popup()

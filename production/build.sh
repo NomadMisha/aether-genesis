@@ -8,7 +8,7 @@ cd "$(dirname "$0")"/..
 export AETHER_KEY_PASSWORD
 bt="$ANDROID_HOME/build-tools/${BUILD_TOOLS_VERSION:-36.1.0}"
 mkdir -p deliver
-dest="$PWD/deliver/AETHER-Genesis-0.2.0.apk"
+dest="$PWD/deliver/AETHER-Genesis-0.3.0.apk"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 godot --headless --path game --import

@@ -8,7 +8,7 @@ var haptic=true
 var ambience=true
 
 func _ready():
-    for file in ["cut0","cut1","cut2","cut3","cut4","cut5","switch","return","settle","touch","nova","accord","dawn","dusk","fracture"]:
+    for file in ["cut0","cut1","cut2","cut3","cut4","cut5","switch","return","settle","touch","nova","accord","dawn","dusk","fracture","fold","glide","strike"]:
         buffers[file]=load("res://sound/"+file+".wav")
     for i in 12:
         var player=AudioStreamPlayer.new()

@@ -14,7 +14,7 @@ const samples = [...document.querySelectorAll('[data-tone]')].map(button=>{
   sample.addEventListener('ended',()=>button.classList.remove('audible'));
   button.addEventListener('click',()=>{
     const notice=document.getElementById('soundMessage');
-    document.querySelector('video').pause();
+    document.querySelectorAll('video').forEach(video=>video.pause());
     notice.textContent='';
     button.classList.remove('audible');
     void button.offsetWidth;
@@ -25,9 +25,11 @@ const samples = [...document.querySelectorAll('[data-tone]')].map(button=>{
   });
   return {sample,button};
 });
-document.querySelector('video').addEventListener('play',()=>{
+const recordings=[...document.querySelectorAll('video')];
+recordings.forEach(video=>video.addEventListener('play',()=>{
+  recordings.forEach(other=>{if(other!==video)other.pause()});
   samples.forEach(({sample,button})=>{sample.pause();button.classList.remove('audible')});
-});
+}));
 const frames=['start','swipe','first'];
 const captions=english?[
  '22 moves. Collect 14 drops, 16 rubies and 10 moons.',

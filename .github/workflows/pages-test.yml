@@ -1,0 +1,20 @@
+name: Test the published game
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: npm install --ignore-scripts --no-save playwright-core@1.56.1
+      - run: node production/test-pages.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: game-screens
+          path: screens/*.png
+          retention-days: 3

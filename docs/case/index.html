@@ -21,7 +21,7 @@
 <h1><img src="media/cover.png" width="1920" height="730" alt="AETHER · Genesis"></h1>
 <div class="links wrap">
   <a class="play" href="../"><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path fill="currentColor" d="M2 1L15 9 2 17Z"/></svg><span data-en="Play in browser">Играть в браузере</span></a>
-  <a class="download" href="https://github.com/NomadMisha/aether-genesis/releases/download/v0.2.0/AETHER-Genesis-0.2.0.apk"><span data-en="Download APK">Скачать APK</span><span class="size" data-en="77 MB">77 МБ</span></a>
+  <a class="download" href="https://github.com/NomadMisha/aether-genesis/releases/download/v0.3.0/AETHER-Genesis-0.3.0.apk"><span data-en="Download APK">Скачать APK</span><span class="size" data-en="77 MB">77 МБ</span></a>
 </div>
 <section class="wrap sound" id="stones">
   <div class="lead">
@@ -38,6 +38,14 @@
   </div>
   <div id="soundMessage" role="status"></div>
   <p class="caption" data-en="Every stone is rendered in Blender Cycles at 512 × 512. The game uses a single texture atlas.">Каждый камень отрендерен в Blender Cycles в размере 512 × 512 пикселей. В игре все камни собраны в одном атласе текстур.</p>
+</section>
+<section class="wrap" id="flight">
+  <div class="lead">
+    <div><p class="kicker">2 × 2 <i>/</i> 00:08</p><h2 data-en="Four rubies take flight">Четыре рубина взлетают</h2></div>
+    <p data-en="Slide the highlighted ruby down to complete the square. Swipe the plane up. The blast clears the neighbouring stones and the plane arcs towards another ruby.">Сдвиньте выделенный рубин вниз, чтобы замкнуть квадрат. Затем сдвиньте самолётик вверх. Взрыв уберёт соседние камни, а самолётик по дуге полетит к другому рубину.</p>
+  </div>
+  <video controls playsinline preload="none" width="1440" height="648" poster="media/flight.png" aria-label="AETHER · Flight"><source src="media/AETHER-Flight.mp4" type="video/mp4"></video>
+  <div class="files"><a href="../?flight=1" data-en="Try the two moves">Попробовать за два хода</a><span class="caption" data-en="Practice leaves your saved game intact.">Тренировка не меняет сохранённую партию.</span></div>
 </section>
 <section class="wrap" id="move">
   <div class="lead">
@@ -64,8 +72,8 @@
 </section>
 <section class="wrap last">
   <div class="lead">
-    <div><p class="kicker">Genesis 0.2.0</p><h2 data-en="Inside the game">Как устроена игра</h2></div>
-    <p data-en="Each level starts from a fixed seed. A replay test completed the first 120 levels in 1,342 actions. The project includes the move sequences, Godot source, Blender scene and audio synthesizer.">Номер уровня задаёт начальную раскладку. Автотест прошёл первые 120 уровней за 1 342 действия. В проекте есть записи всех ходов, код Godot, сцена Blender и синтезатор звука.</p>
+    <div><p class="kicker">Genesis 0.3.0</p><h2 data-en="Inside the game">Как устроена игра</h2></div>
+    <p data-en="Each level starts from a fixed seed. A replay test completed the first 120 levels in 1,158 actions. The project includes the move sequences, Godot source, Blender scene and audio synthesizer.">Номер уровня задаёт начальную раскладку. Автотест прошёл первые 120 уровней за 1 158 действий. В проекте есть записи всех ходов, код Godot, сцена Blender и синтезатор звука.</p>
   </div>
   <div class="files"><a href="https://github.com/NomadMisha/aether-genesis/tree/main/game" data-en="Game code">Код игры</a><a href="https://github.com/NomadMisha/aether-genesis/blob/main/production/AETHER.blend" data-en="Blender scene">Сцена Blender</a><a href="https://github.com/NomadMisha/aether-genesis/blob/main/production/sound.py" data-en="Sound design">Синтез звука</a><a href="https://github.com/NomadMisha/aether-genesis/blob/main/qa/solutions.json" data-en="Replays">Записи ходов</a></div>
 </section>

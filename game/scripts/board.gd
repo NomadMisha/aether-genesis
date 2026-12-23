@@ -9,6 +9,9 @@ const H=10
 const V=20
 const NOVA=30
 const STONE=40
+const PLANE=50
+# The board uses tens for specials. Effect 5 already means a cross on the whole board.
+const LAUNCH=10
 const LIMIT=80
 var w:int
 var h:int
@@ -38,6 +41,7 @@ func log_step(kind:String,data:Dictionary={}):
 
 func save_state():
     var d=snapshot()
+    d["squares"]=true
     d.merge({"stage":stage,"w":w,"h":h,"seed":level_seed,"state":rng.state,"total":total,"targets":targets.duplicate()})
     return d
 
@@ -139,9 +143,25 @@ func fresh():
     for i in n:
         if board[i]==VOID or board[i]==ROCK:continue
         var c=rng.randi_range(0,5)
-        while (i%w>=2 and c==color_at(i-1) and c==color_at(i-2)) or (i>=2*w and c==color_at(i-w) and c==color_at(i-2*w)):
+        while (i%w>=2 and c==color_at(i-1) and c==color_at(i-2)) or (i>=2*w and c==color_at(i-w) and c==color_at(i-2*w)) or (i%w>0 and i>=w and c==color_at(i-1) and c==color_at(i-w) and c==color_at(i-w-1)):
             c=(c+1)%6
         board[i]=c
+
+# Check an anchored 2x2. Never allow a row wrap, a hole or obsidian.
+func square_at(i:int)->bool:
+    if i<0 or i+w+1>=n or i%w==w-1:return false
+    var c=color_at(i)
+    return c>=0 and color_at(i+1)==c and color_at(i+w)==c and color_at(i+w+1)==c
+
+func in_square(i:int)->bool:
+    return square_at(i) or square_at(i-1) or square_at(i-w) or square_at(i-w-1)
+
+func square_move(a:int,b:int)->bool:
+    if board[a]>=H or board[b]>=H or board[a]==board[b]:return false
+    exchange(a,b)
+    var ok=in_square(a) or in_square(b)
+    exchange(a,b)
+    return ok
 
 func run_at(i:int)->bool:
     var c=color_at(i)
@@ -159,7 +179,7 @@ func legal(a:int,b:int)->bool:
     if board[a]>=H or board[b]>=H:return true
     if board[a]==board[b]:return false
     exchange(a,b)
-    var ok=run_at(a) or run_at(b)
+    var ok=run_at(a) or run_at(b) or in_square(a) or in_square(b)
     exchange(a,b)
     return ok
 
@@ -218,6 +238,8 @@ func matches():
                     cells.append(start+k*step)
                     k+=1
                 if cells.size()>=3:runs.append(cells)
+    for i in n-w-1:
+        if square_at(i):runs.append([i,i+1,i+w,i+w+1])
     return runs
 
 func won():
@@ -271,18 +293,42 @@ func area(i:int,kind:int,col:int=-1):
             7:yes=v.x<=1 or v.y<=1
             8:yes=v.length_squared()<=16
             9:yes=true
+            LAUNCH:yes=v.x+v.y<=1
         if yes:result.append(j)
     return result
 
-func break_wave(runs:Array,manual:Array,preferred:Array,origins:Array,depth:int):
+# Choose an unclaimed, still present tile in the plane's own colour.
+# Prefer another special, a shell, or an adjacent blocker. Distance breaks ties.
+func destination(source:int,c:int,reserved:Dictionary)->int:
+    var best=-1
+    var weight=-1
+    var scale=w*w+h*h
+    for j in n:
+        if j==source or color_at(j)!=c or reserved.has(j):continue
+        var points=pos(source).distance_squared_to(pos(j))
+        if board[j]>=H:points+=6*scale
+        if armor[j]>0:points+=4*scale
+        for k in around(j):
+            if k>=0 and armor[k]>0:points+=scale
+        if points>weight:
+            best=j
+            weight=points
+    return best
+
+func break_wave(runs:Array,manual:Array,preferred:Array,origins:Array,depth:int,effects:Array=[]):
     var hit={}
     var create={}
-    var lines=[]
+    var straight=[]
+    var squares=[]
     for run in runs:
+        if run.size()==4 and run[2]==run[0]+w and run[1]==run[0]+1:
+            squares.append(run)
+        else:straight.append(run)
+    for run in straight:
         for i in run:
             if hit.has(i) and movable(i) and board[i]<H:create[i]=NOVA+color_at(i)
             hit[i]=true
-    for run in runs:
+    for run in straight:
         if run.size()<4:continue
         var pivot=run[run.size()/2]
         for i in preferred:
@@ -294,27 +340,71 @@ func break_wave(runs:Array,manual:Array,preferred:Array,origins:Array,depth:int)
         if not movable(pivot) or board[pivot]>=H:continue
         if run.size()>=5:create[pivot]=STONE+color_at(pivot)
         elif not create.has(pivot):create[pivot]=(H if run[1]-run[0]==1 else V)+color_at(pivot)
+    # Resolve line intersections first. A square never masquerades as a T or L.
+    # An overlapping 2x3 group grants one plane, disjoint squares grant one each.
+    var claimed={}
+    for run in squares:
+        var used=false
+        var pivot=-1
+        for i in run:
+            hit[i]=true
+            if create.has(i) or claimed.has(i):used=true
+            if movable(i) and board[i]<H:pivot=i
+        for i in preferred:
+            if run.has(i) and movable(i) and board[i]<H:
+                pivot=i
+                break
+        if not used and pivot>=0:
+            create[pivot]=PLANE+color_at(pivot)
+            for i in run:claimed[i]=true
     for i in manual:hit[i]=true
-    var queue=hit.keys()
-    var idx=0
-    while idx<queue.size():
-        var i=queue[idx]
-        idx+=1
-        if board[i]<H or origins.has(i):continue
-        var kind=board[i]/10
-        lines.append([i,kind])
-        for j in area(i,kind,color_at(i)):
-            if not hit.has(j):
-                hit[j]=true
-                queue.append(j)
+    var touched={}
+    var protected=create.duplicate()
+    while hit.size():
+        var launches=[]
+        var lines=effects.duplicate()
+        var queue=hit.keys()
+        var idx=0
+        while idx<queue.size():
+            var i=queue[idx]
+            idx+=1
+            if board[i]<H or origins.has(i):continue
+            var kind=board[i]/10
+            if kind==PLANE/10:
+                launches.append([i,color_at(i)])
+                kind=LAUNCH
+            lines.append([i,kind])
+            for j in area(i,kind,color_at(i)):
+                if not hit.has(j) and not protected.has(j):
+                    hit[j]=true
+                    queue.append(j)
+        apply_hits(hit,create,lines,touched,depth)
+        # Freeze the board until all flights and chained impacts finish.
+        hit={}
+        origins=[]
+        create={}
+        effects=[]
+        var jets=[]
+        var reserved=protected.duplicate()
+        for jet in launches:
+            var target=destination(jet[0],jet[1],reserved)
+            if target<0:continue
+            reserved[target]=true
+            jets.append([jet[0],target,jet[1]])
+            hit[target]=true
+        if jets.size():log_step("flight",{"jets":jets,"depth":depth})
+    gravity()
+
+func apply_hits(hit:Dictionary,create:Dictionary,lines:Array,touched:Dictionary,depth:int):
     # Only one damage point per obstacle per wave, even at beam crossings.
     var damage={}
     for i in hit:
-        if armor[i]>0:damage[i]=true
+        if armor[i]>0 and not touched.has(i):damage[i]=true
         if board[i]==ROCK:continue
         for j in around(i):
-            if j>=0 and armor[j]>0:damage[j]=true
+            if j>=0 and armor[j]>0 and not touched.has(j):damage[j]=true
     for i in damage:
+        touched[i]=true
         armor[i]-=1
         if board[i]==ROCK:
             if armor[i]==0:
@@ -324,17 +414,16 @@ func break_wave(runs:Array,manual:Array,preferred:Array,origins:Array,depth:int)
             else:hit.erase(i)
         else:mark(ICE)
     for i in hit:
-        if board[i]<0:continue
+        if board[i]<0 or board[i]==ROCK:continue
         mark(color_at(i))
         board[i]=create.get(i,EMPTY)
+    # An already damaged, unbroken rock cannot be collected by a second landing.
     log_step("break",{"hit":hit.keys(),"damage":damage.keys(),"create":create,"lines":lines,"depth":depth})
-    gravity()
 
 func resolve(runs:Array,manual:Array,preferred:Array,origins:Array,effects:Array):
     var count=0
     while not runs.is_empty() or not manual.is_empty():
-        break_wave(runs,manual,preferred,origins,count)
-        if recording and count==0:events[events.size()-2].lines.append_array(effects)
+        break_wave(runs,manual,preferred,origins,count,effects if count==0 else [])
         count+=1
         manual=[]
         preferred=[]
@@ -356,6 +445,9 @@ func play(a:int,b:int):
     var ka=board[a]/10
     var kb=board[b]/10
     if not (ka or kb):return resolve(matches(),[],[b,a],[],[])
+    # Both pieces fire independently for a plane + special swap.
+    if ka==PLANE/10 or kb==PLANE/10:
+        return resolve(matches(),[a,b],[],[],[])
     var main=b if kb>=ka else a
     var other=a if main==b else b
     var kind=board[main]/10
